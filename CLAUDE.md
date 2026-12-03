@@ -1,5 +1,19 @@
 # CLAUDE.md — kiro-i3
 
+**This is kiro-i3-nemesis, the testing twin of `~/KIRO/kiro-i3`** (cloned with full history from production `5f1ef0e`,
+2026-12-03). Package `kiro-i3-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/kiro-i3-nemesis`, flow `flow-kiro-i3-nemesis`,
+nemesis_repo) provides/conflicts `kiro-i3`: an opt-in swap, never on an ISO list. Every change to this edition is
+tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **Hold:** nothing goes to production
+until Erik promotes all KiroTux ISOs at once, after considerable testing.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/kiro-i3`). **Differs from production:** its own session entry "Kiro i3" (`usr/share/xsessions/kiro-i3.desktop` → `usr/bin/kiro-i3-session`)
+  seeds `.config/i3` with `kiro-seed-config`, exports `DESKTOP_SESSION=i3` and runs `i3`; the upstream
+  entry is hidden (`kiro-i3-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides
+  on removal). The recipe depends on what the session needs to start, instead of leaving it to ATT's install list. Study: Kiro-HQ
+`STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
+`~/.bin/kirotux-break-test.sh --host <box-ip> kiro-i3-nemesis`.
+
 ## Project overview
 
 See [README.md](./README.md) for the user-facing description of this repo.

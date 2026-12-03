@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026.12.03
+
+### What Changed
+- New testing twin `kiro-i3-nemesis` (opt-in, not on any ISO), cloned with full history from
+  production `5f1ef0e`. First change: a user without the edition's config (made before it was installed, or a
+  deleted folder) gets it at login; before, i3 started on its upstream defaults, without Kiro's config.
+
+### Technical Details
+- its own session entry "Kiro i3" (`usr/share/xsessions/kiro-i3.desktop` → `usr/bin/kiro-i3-session`)
+  seeds `.config/i3` with `kiro-seed-config`, exports `DESKTOP_SESSION=i3` and runs `i3`; the upstream
+  entry is hidden (`kiro-i3-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides
+  on removal). The recipe depends on what the session needs to start, instead of leaving it to ATT's install list.
+
+### Files Modified
+- `usr/bin/kiro-i3-session`
+- `usr/bin/kiro-i3-hide-upstream-session`
+- `usr/share/xsessions/kiro-i3.desktop`
+- `usr/share/libalpm/hooks/kiro-i3-hide-upstream-session.hook`
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md`
+
 ## 2026.10.22
 
 ### Power menu key calls kiro-powermenu
