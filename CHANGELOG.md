@@ -7,6 +7,9 @@
   volume app now (Erik, 2026-12-06), and the riker test of 2026-12-06 found volumeicon was never installed, so the
   session had no volume icon at all. ATT and the ISO already install `volctl` for this edition.
 
+- **config-polybar: super+F9 opens virt-manager, not lollypop**, as in `config`, keybindings.txt and ohmychadwm
+  (Erik, 2026-12-06). lollypop is not installed; the polybar variant had been left behind.
+
 ### Technical Details
 - volctl 1.x only offers a StatusNotifierItem icon and this tray is XEmbed, so `snixembed --fork` starts first
   (guarded: only when installed and not yet running), the same block chadwm, ohmychadwm, dusk and qtile use.
