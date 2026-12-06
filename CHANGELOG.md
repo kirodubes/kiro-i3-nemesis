@@ -10,6 +10,9 @@
 - **config-polybar: super+F9 opens virt-manager, not lollypop**, as in `config`, keybindings.txt and ohmychadwm
   (Erik, 2026-12-06). lollypop is not installed; the polybar variant had been left behind.
 
+- **config-polybar: ctrl+alt+c opens chromium, not catfish**, as in `config`, keybindings.txt and every other
+  tiling WM (Erik, 2026-12-06). catfish is not installed outside XFCE, so the key did nothing.
+
 ### Technical Details
 - volctl 1.x only offers a StatusNotifierItem icon and this tray is XEmbed, so `snixembed --fork` starts first
   (guarded: only when installed and not yet running), the same block chadwm, ohmychadwm, dusk and qtile use.
